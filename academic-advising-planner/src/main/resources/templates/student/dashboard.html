@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub | Academic Advising &amp; Career Path Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar(${currentUser}, ${activePage})}"></div>
+    <div th:replace="~{fragments/sidebar :: backdrop}"></div>
+
+    <div class="main-wrapper">
+        <div th:replace="~{fragments/header :: header(${currentUser}, ${pageTitle})}"></div>
+
+        <main class="page-content">
+            <!-- Student Welcome Strip -->
+            <section class="welcome-strip">
+                <div>
+                    <h2 class="welcome-title">
+                        Welcome back, <span th:text="${currentUser.fullName}">Alex Rivera</span>
+                    </h2>
+                    <div class="welcome-meta">
+                        <span>Reg No: <strong th:text="${currentUser.registrationNumber != null ? currentUser.registrationNumber : 'Pending'}">CS-2026-001</strong></span>
+                        <span class="meta-divider">&bull;</span>
+                        <span th:text="${currentUser.program != null ? currentUser.program : 'BSc Computer Science'}">BSc Computer Science</span>
+                        <span class="meta-divider">&bull;</span>
+                        <span th:text="${currentUser.currentYear != null ? 'Year ' + currentUser.currentYear : 'Year 1'}">Year 2</span>
+                    </div>
+                </div>
+                <span class="badge badge-approved">Active Enrollment</span>
+            </section>
+
+            <!-- Workday-Style Awaiting Your Action Banner -->
+            <section class="action-banner" aria-label="Awaiting Your Action">
+                <div class="action-banner-content">
+                    <div class="action-banner-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="action-banner-title">Awaiting Your Action (2 Pending Tasks)</div>
+                        <p class="action-banner-desc">
+                            Review your Fall Semester course roadmap and confirm your Target Career Track prior to advisor sign-off.
+                        </p>
+                    </div>
+                </div>
+                <a href="#degree-planner" class="btn btn-primary">Review Tasks</a>
+            </section>
+
+            <!-- 4 KPI Cards -->
+            <section class="kpi-grid" aria-label="Academic Summary Metrics">
+                <!-- KPI 1: GPA -->
+                <article class="card kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Cumulative GPA</span>
+                        <span class="badge badge-approved">Good Standing</span>
+                    </div>
+                    <div class="kpi-value">3.68 <span style="font-size: 14px; font-weight: 500; color: var(--color-text-muted);">/ 4.00</span></div>
+                    <div class="kpi-sub">Dean's List eligible &bull; Placeholder metric</div>
+                </article>
+
+                <!-- KPI 2: Credits Progress Ring Placeholder -->
+                <article class="card kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Degree Credits</span>
+                        <span class="badge badge-role">On Track</span>
+                    </div>
+                    <div class="ring-row">
+                        <div class="progress-ring" role="img" aria-label="53 percent credits completed">
+                            <svg viewBox="0 0 64 64">
+                                <circle class="progress-ring-track" cx="32" cy="32" r="26"></circle>
+                                <circle class="progress-ring-fill" cx="32" cy="32" r="26"></circle>
+                            </svg>
+                            <span class="progress-ring-center">53%</span>
+                        </div>
+                        <div>
+                            <div class="kpi-value-sm">64 / 120</div>
+                            <div class="kpi-sub">Credits completed</div>
+                        </div>
+                    </div>
+                    <div class="kpi-sub">56 credits remaining to graduate</div>
+                </article>
+
+                <!-- KPI 3: Target Career -->
+                <article class="card kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Target Career</span>
+                        <span class="badge badge-career">82% Match</span>
+                    </div>
+                    <div class="kpi-value-sm kpi-career-value">Cloud &amp; Backend Engineer</div>
+                    <div class="kpi-sub">Aligned with Distributed Systems track</div>
+                </article>
+
+                <!-- KPI 4: Next Appointment -->
+                <article class="card kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Next Appointment</span>
+                        <span class="badge badge-pending">Pending</span>
+                    </div>
+                    <div class="kpi-value-sm">Thu, Oct 22 &bull; 10:30 AM</div>
+                    <div class="kpi-sub">Advisor: Dr. Sarah Jenkins</div>
+                </article>
+            </section>
+
+            <!-- Quick Action Cards -->
+            <section id="degree-planner" aria-label="Quick Actions">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">Quick Actions</h3>
+                        <p class="section-subtitle">Manage your academic roadmap, career alignment, and advising sessions</p>
+                    </div>
+                </div>
+                <div class="quick-actions-grid">
+                    <a href="#degree-planner" class="action-card">
+                        <div class="action-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                            </svg>
+                        </div>
+                        <div class="action-card-title">Degree Planner</div>
+                        <p class="action-card-desc">Build your multi-semester course plan with prerequisite checks (Milestone 2).</p>
+                    </a>
+
+                    <a id="career-explorer" href="#career-explorer" class="action-card">
+                        <div class="action-card-icon career">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                            </svg>
+                        </div>
+                        <div class="action-card-title">Career Path Explorer</div>
+                        <p class="action-card-desc">Compare industry roles, required skills, and recommended electives (Milestone 2).</p>
+                    </a>
+
+                    <a id="advising" href="#advising" class="action-card">
+                        <div class="action-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                        <div class="action-card-title">Schedule Advising</div>
+                        <p class="action-card-desc">Book a 1-on-1 check-in and submit your study plan for review (Milestone 3).</p>
+                    </a>
+
+                    <a id="profile" href="#profile" class="action-card">
+                        <div class="action-card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="action-card-title">Academic Profile</div>
+                        <p class="action-card-desc">
+                            Email: <span th:text="${currentUser.email}">student@portal.edu</span>
+                        </p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Preview Panel for Upcoming Milestones -->
+            <section class="two-col-grid">
+                <article class="card">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Degree Plan Milestones</h3>
+                            <p class="section-subtitle">Interactive planner modules unlock in Milestone 2</p>
+                        </div>
+                        <span class="badge badge-role">Preview</span>
+                    </div>
+                    <div class="placeholder-list">
+                        <div class="placeholder-item">
+                            <div>
+                                <div class="placeholder-item-title">Core Foundations &amp; Algorithms</div>
+                                <div class="placeholder-item-sub">32 / 32 Credits Completed</div>
+                            </div>
+                            <span class="badge badge-approved">Approved</span>
+                        </div>
+                        <div class="placeholder-item">
+                            <div>
+                                <div class="placeholder-item-title">Upper-Division Specialization Electives</div>
+                                <div class="placeholder-item-sub">12 / 24 Credits Planned</div>
+                            </div>
+                            <span class="badge badge-pending">Pending Review</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Career Readiness Snapshot</h3>
+                            <p class="section-subtitle">Skill gap insights synced with your coursework</p>
+                        </div>
+                        <span class="badge badge-career">Career Track</span>
+                    </div>
+                    <div class="placeholder-list">
+                        <div class="placeholder-item">
+                            <div>
+                                <div class="placeholder-item-title">Java &amp; Spring Boot Architecture</div>
+                                <div class="placeholder-item-sub">Matched by CS-302 Enterprise Systems</div>
+                            </div>
+                            <span class="badge badge-approved">Completed</span>
+                        </div>
+                        <div class="placeholder-item">
+                            <div>
+                                <div class="placeholder-item-title">Distributed Cloud Infrastructure</div>
+                                <div class="placeholder-item-sub">Recommended elective for Spring term</div>
+                            </div>
+                            <span class="badge badge-pending">Planned</span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

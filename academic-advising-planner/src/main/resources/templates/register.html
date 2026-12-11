@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | Academic Advising &amp; Career Path Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+    <main class="auth-card auth-card-wide">
+        <div class="auth-header">
+            <div class="auth-logo" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+            </div>
+            <h1 class="auth-title">Student Account Registration</h1>
+            <p class="auth-subtitle">Enroll in the Academic Advising &amp; Career Path Planner</p>
+        </div>
+
+        <div th:if="${registrationError}" class="alert alert-error" role="alert" th:text="${registrationError}">
+            Registration failed.
+        </div>
+
+        <div th:if="${#fields.hasErrors('registrationDto.*')}" class="alert alert-error" role="alert">
+            Please correct the highlighted fields below before submitting.
+        </div>
+
+        <form th:action="@{/register}" th:object="${registrationDto}" method="post">
+            <div class="form-grid">
+                <div class="form-group form-group-full">
+                    <label class="form-label" for="fullName">Full Name</label>
+                    <input id="fullName"
+                           type="text"
+                           th:field="*{fullName}"
+                           class="form-control"
+                           placeholder="e.g. Jordan Taylor"
+                           required>
+                    <span class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Full name error</span>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label class="form-label" for="email">University Email</label>
+                    <input id="email"
+                           type="email"
+                           th:field="*{email}"
+                           class="form-control"
+                           placeholder="e.g. jordan.taylor@portal.edu"
+                           required>
+                    <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="registrationNumber">Registration Number</label>
+                    <input id="registrationNumber"
+                           type="text"
+                           th:field="*{registrationNumber}"
+                           class="form-control"
+                           placeholder="e.g. CS-2026-042"
+                           required>
+                    <span class="field-error" th:if="${#fields.hasErrors('registrationNumber')}" th:errors="*{registrationNumber}">Reg number error</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="currentYear">Current Year of Study</label>
+                    <select id="currentYear" th:field="*{currentYear}" class="form-control" required>
+                        <option value="" disabled selected>Select year</option>
+                        <option value="1">Year 1 (Freshman)</option>
+                        <option value="2">Year 2 (Sophomore)</option>
+                        <option value="3">Year 3 (Junior)</option>
+                        <option value="4">Year 4 (Senior)</option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('currentYear')}" th:errors="*{currentYear}">Year error</span>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label class="form-label" for="program">Academic Program</label>
+                    <select id="program" th:field="*{program}" class="form-control" required>
+                        <option value="" disabled selected>Select your degree program</option>
+                        <option value="BSc Computer Science">BSc Computer Science</option>
+                        <option value="BSc Software Engineering">BSc Software Engineering</option>
+                        <option value="BSc Data Science & AI">BSc Data Science &amp; AI</option>
+                        <option value="BSc Information Systems">BSc Information Systems</option>
+                        <option value="BSc Cybersecurity">BSc Cybersecurity</option>
+                    </select>
+                    <span class="field-error" th:if="${#fields.hasErrors('program')}" th:errors="*{program}">Program error</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input id="password"
+                           type="password"
+                           th:field="*{password}"
+                           class="form-control"
+                           placeholder="At least 6 characters"
+                           required>
+                    <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Password error</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <input id="confirmPassword"
+                           type="password"
+                           th:field="*{confirmPassword}"
+                           class="form-control"
+                           placeholder="Re-enter password"
+                           required>
+                    <span class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Confirm error</span>
+                </div>
+            </div>
+
+            <div style="margin-top: var(--space-5);">
+                <button type="submit" class="btn btn-primary btn-full">Create Student Account</button>
+            </div>
+        </form>
+
+        <div class="auth-footer">
+            Already registered?
+            <a th:href="@{/login}" style="font-weight: 600;">Back to sign in</a>
+        </div>
+    </main>
+</body>
+</html>

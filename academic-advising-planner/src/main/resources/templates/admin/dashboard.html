@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Administration | Academic Advising &amp; Career Path Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar(${currentUser}, ${activePage})}"></div>
+    <div th:replace="~{fragments/sidebar :: backdrop}"></div>
+
+    <div class="main-wrapper">
+        <div th:replace="~{fragments/header :: header(${currentUser}, ${pageTitle})}"></div>
+
+        <main class="page-content">
+            <!-- Admin Welcome Strip -->
+            <section class="welcome-strip">
+                <div>
+                    <h2 class="welcome-title">
+                        Portal Administration &mdash; <span th:text="${currentUser.fullName}">Portal Administrator</span>
+                    </h2>
+                    <div class="welcome-meta">
+                        <span th:text="${currentUser.email}">admin@portal.edu</span>
+                        <span class="meta-divider">&bull;</span>
+                        <span>Total Registered Accounts: <strong th:text="${totalUsers}">3</strong></span>
+                    </div>
+                </div>
+                <span class="badge badge-approved">System Healthy</span>
+            </section>
+
+            <!-- Admin KPI Summary Cards -->
+            <section class="kpi-grid" aria-label="System Metrics">
+                <article class="card kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Registered Students</span>
+                        <span class="badge badge-approved">Live</span>
+                    </div>
+                    <div class="kpi-value" th:text="${totalStudents}">1</div>
+                    <div class="kpi-sub">Active student accounts</div>
+                </article>
+
+                <article class="card kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Academic Advisors</span>
+                        <span class="badge badge-role">Live</span>
+                    </div>
+                    <div class="kpi-value" th:text="${totalAdvisors}">1</div>
+                    <div class="kpi-sub">Faculty advising staff</div>
+                </article>
+
+                <article class="card kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Course Catalog</span>
+                        <span class="badge badge-pending">Milestone 2</span>
+                    </div>
+                    <div class="kpi-value-sm">Catalog Setup</div>
+                    <div class="kpi-sub">Prerequisites &amp; credit rules</div>
+                </article>
+
+                <article class="card kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-label">Career Paths</span>
+                        <span class="badge badge-career">Milestone 2</span>
+                    </div>
+                    <div class="kpi-value-sm kpi-career-value">Pathway Matrix</div>
+                    <div class="kpi-sub">Skill &amp; elective mappings</div>
+                </article>
+            </section>
+
+            <!-- Live User & Advisor Directory -->
+            <section id="users-directory" class="card">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">Users &amp; Advisors Directory</h3>
+                        <p class="section-subtitle">Live directory of seeded and newly registered portal accounts</p>
+                    </div>
+                    <span class="badge badge-role" th:text="${totalUsers + ' Accounts'}">3 Accounts</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Program / Department</th>
+                                <th>Reg No / Year</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="u : ${users}">
+                                <td style="font-weight: 600;" th:text="${u.fullName}">User Name</td>
+                                <td th:text="${u.email}">user@portal.edu</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${u.role.name() == 'ADMIN'} ? ' badge-error' : (${u.role.name() == 'ADVISOR'} ? ' badge-career' : ' badge-role')"
+                                          th:text="${u.role}">STUDENT</span>
+                                </td>
+                                <td th:text="${u.program != null ? u.program : (u.department != null ? u.department : 'System Administration')}">Program</td>
+                                <td th:text="${u.registrationNumber != null ? u.registrationNumber + (u.currentYear != null ? ' (Yr ' + u.currentYear + ')' : '') : '—'}">CS-2026-001</td>
+                                <td><span class="badge badge-approved">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Milestone 2 & 3 Module Placeholders -->
+            <section class="two-col-grid">
+                <article id="courses" class="card">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Course Catalog &amp; Prerequisites</h3>
+                            <p class="section-subtitle">Manage degree requirements and course sequences (Milestone 2)</p>
+                        </div>
+                        <span class="badge badge-pending">Placeholder</span>
+                    </div>
+                    <div class="placeholder-list">
+                        <div class="placeholder-item">
+                            <div>
+                                <div class="placeholder-item-title">BSc Computer Science Curriculum</div>
+                                <div class="placeholder-item-sub">Course CRUD &amp; prerequisite graph ready for Milestone 2</div>
+                            </div>
+                            <span class="badge badge-role">Planned</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article id="career-paths" class="card">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">Career Path &amp; Skill Matrix</h3>
+                            <p class="section-subtitle">Configure industry career tracks and course mappings (Milestone 2)</p>
+                        </div>
+                        <span class="badge badge-career">Placeholder</span>
+                    </div>
+                    <div class="placeholder-list">
+                        <div class="placeholder-item">
+                            <div>
+                                <div class="placeholder-item-title">Career Track Definitions</div>
+                                <div class="placeholder-item-sub">Cloud Engineering, Data Science, Cybersecurity tracks</div>
+                            </div>
+                            <span class="badge badge-career">Planned</span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
