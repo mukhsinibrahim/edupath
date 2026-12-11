@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Academic Advising &amp; Career Path Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+    <main class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+            </div>
+            <h1 class="auth-title">Academic Advising Portal</h1>
+            <p class="auth-subtitle">Interactive Student Degree &amp; Career Path Planner</p>
+        </div>
+
+        <div th:if="${param.registered}" class="alert alert-success" role="status">
+            Student account created successfully. Please sign in with your university email.
+        </div>
+
+        <div th:if="${param.logout}" class="alert alert-info" role="status">
+            You have been signed out safely.
+        </div>
+
+        <div th:if="${param.error}" class="alert alert-error" role="alert">
+            Invalid email address or password. Please verify your credentials and try again.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label class="form-label" for="email">University Email</label>
+                <input id="email"
+                       name="email"
+                       type="email"
+                       class="form-control"
+                       placeholder="e.g. student@portal.edu"
+                       autocomplete="username"
+                       required
+                       autofocus>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input id="password"
+                       name="password"
+                       type="password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Sign In to Portal</button>
+        </form>
+
+        <div class="auth-footer">
+            New student?
+            <a th:href="@{/register}" style="font-weight: 600;">Create a student account</a>
+        </div>
+
+        <div class="demo-box">
+            <div class="demo-box-title">Milestone 1 Seeded Demo Accounts</div>
+            <div class="demo-row">
+                <span>Student</span>
+                <code>student@portal.edu / student123</code>
+            </div>
+            <div class="demo-row">
+                <span>Advisor</span>
+                <code>advisor@portal.edu / advisor123</code>
+            </div>
+            <div class="demo-row">
+                <span>Admin</span>
+                <code>admin@portal.edu / admin123</code>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
